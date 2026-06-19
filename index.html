@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>悟空体育 · 场景化运动服务</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #fce9d8 0%, #f5d4b8 50%, #efc8a6 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.7;
+            color: #2f2b26;
+            padding: 24px 20px 40px;
+        }
+
+        .page-wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* 顶部导航 */
+        .top-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 22px;
+            background: rgba(255, 244, 235, 0.65);
+            backdrop-filter: blur(6px);
+            border-radius: 48px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 12px rgba(140, 90, 60, 0.08);
+        }
+
+        .logo-area {
+            font-weight: 600;
+            font-size: 1.3rem;
+            letter-spacing: 0.5px;
+            color: #5a3f2c;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-area span {
+            background: #a8724a;
+            color: #fef1e6;
+            border-radius: 30px;
+            padding: 2px 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4e3929;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 6px 4px;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .nav-links a:hover {
+            border-bottom-color: #b67f56;
+            color: #3c281d;
+        }
+
+        /* hero 卡片 */
+        .hero-card {
+            background: #ffffffdd;
+            backdrop-filter: blur(2px);
+            border-radius: 40px;
+            padding: 48px 44px 40px;
+            margin-bottom: 36px;
+            box-shadow: 0 12px 28px rgba(110, 70, 40, 0.10);
+            border: 1px solid rgba(255, 235, 215, 0.5);
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: #b67f56;
+            color: #fff6eb;
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 5px 16px;
+            border-radius: 30px;
+            letter-spacing: 0.4px;
+            margin-bottom: 18px;
+        }
+
+        .hero-card h1 {
+            font-size: 2.2rem;
+            font-weight: 580;
+            color: #3f2d1f;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .hero-card p {
+            font-size: 1.05rem;
+            max-width: 680px;
+            color: #4b3a2c;
+            margin-bottom: 20px;
+        }
+
+        .hero-extra {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px 30px;
+            align-items: center;
+            padding-top: 8px;
+            border-top: 1px dashed #dcc2ab;
+        }
+
+        .hero-extra small {
+            color: #6a5543;
+            font-size: 0.9rem;
+        }
+
+        .hero-extra .badge {
+            background: #ffffff;
+            border-radius: 30px;
+            padding: 6px 18px;
+            font-size: 0.9rem;
+            border: 1px solid #dbb89a;
+            color: #4f3928;
+        }
+
+        /* 三个场景模块 */
+        .scenes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .scene-card {
+            background: #ffffffec;
+            backdrop-filter: blur(2px);
+            border-radius: 28px;
+            padding: 32px 24px 28px;
+            box-shadow: 0 8px 16px rgba(120, 78, 48, 0.07);
+            border: 1px solid #f5dfcd;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .scene-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 28px rgba(100, 65, 40, 0.12);
+        }
+
+        .scene-icon {
+            font-size: 1.6rem;
+            background: #f0dac8;
+            display: inline-block;
+            width: 48px;
+            height: 48px;
+            line-height: 48px;
+            text-align: center;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            color: #63492e;
+        }
+
+        .scene-card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #3b2b1c;
+        }
+
+        .scene-card p {
+            font-size: 0.95rem;
+            color: #4c3d2f;
+            margin-bottom: 14px;
+        }
+
+        .scene-note {
+            display: inline-block;
+            background: #efe2d4;
+            border-radius: 40px;
+            padding: 4px 14px;
+            font-size: 0.8rem;
+            color: #4c3727;
+        }
+
+        /* 常见说明区域 */
+        .faq-notes {
+            background: #fffbf6e6;
+            backdrop-filter: blur(2px);
+            border-radius: 36px;
+            padding: 36px 38px 32px;
+            margin-bottom: 32px;
+            box-shadow: 0 6px 18px rgba(100, 68, 42, 0.07);
+            border: 1px solid #f2ddca;
+        }
+
+        .faq-notes h2 {
+            font-size: 1.4rem;
+            font-weight: 550;
+            color: #3a2b1d;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .faq-notes h2 small {
+            font-weight: 400;
+            font-size: 0.85rem;
+            background: #e7d3bf;
+            padding: 2px 10px;
+            border-radius: 30px;
+            color: #3f2e1e;
+        }
+
+        .faq-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 16px 0;
+            border-bottom: 1px solid #ecdac9;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-q {
+            font-weight: 550;
+            color: #3e2d1d;
+            font-size: 1rem;
+        }
+
+        .faq-a {
+            color: #4f3d2b;
+            font-size: 0.95rem;
+            padding-left: 4px;
+        }
+
+        .faq-a a {
+            color: #7a593a;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1px;
+            text-decoration-color: #c9a888;
+            font-weight: 500;
+        }
+
+        .faq-a a:hover {
+            color: #3b281a;
+            text-decoration-color: #7a593a;
+        }
+
+        /* 底部 */
+        .footer-note {
+            text-align: center;
+            padding: 18px 10px 6px;
+            font-size: 0.85rem;
+            color: #654d36;
+            border-top: 1px solid #e3ccb7;
+            margin-top: 16px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 800px) {
+            .scenes-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .hero-card {
+                padding: 32px 24px;
+            }
+
+            .hero-card h1 {
+                font-size: 1.8rem;
+            }
+
+            .top-nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+                padding: 16px 20px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 14px 22px;
+            }
+
+            .faq-notes {
+                padding: 28px 22px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-card h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero-card p {
+                font-size: 0.95rem;
+            }
+
+            .nav-links a {
+                font-size: 0.9rem;
+            }
+
+            .faq-q {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrap">
+    <!-- 顶部导航 -->
+    <nav class="top-nav">
+        <div class="logo-area">
+            🏟️ 悟空体育
+            <span>portal</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#intro">介绍</a></li>
+            <li><a href="#scenes">场景</a></li>
+            <li><a href="#faq">说明</a></li>
+        </ul>
+    </nav>
+
+    <!-- hero/核心介绍 -->
+    <div class="hero-card" id="intro">
+        <div class="hero-tag">运动服务 · 快速识别</div>
+        <h1>悟空体育是什么</h1>
+        <p>这是一个面向运动场景的信息聚合与服务引导页面。不论你是寻找场馆工具、活动规程，还是想了解运动相关的通用资源，这里都能提供清晰的指向。页面围绕「运动场景」组织，帮助你快速定位需要的模块，减少信息噪音。</p>
+        <div class="hero-extra">
+            <span class="badge">🏸 球类 · 健身 · 户外</span>
+            <span class="badge">🧭 导航式结构</span>
+            <small>持续更新 · 2025</small>
+        </div>
+    </div>
+
+    <!-- 三个场景模块 -->
+    <div class="scenes-grid" id="scenes">
+        <div class="scene-card">
+            <div class="scene-icon">🏀</div>
+            <h3>球类运动</h3>
+            <p>篮球、羽毛球、乒乓球等常用场地指引与基础规则速查。适合快速确认场地类型、开放时间等基本信息，也提供相关社区链接。</p>
+            <span class="scene-note">场地 · 常识</span>
+        </div>
+        <div class="scene-card">
+            <div class="scene-icon">🏋️</div>
+            <h3>健身与训练</h3>
+            <p>力量训练、有氧课程、个人计划模板。聚合了不同训练阶段的动作说明与器械使用提示，适合从入门到进阶的参考。</p>
+            <span class="scene-note">计划 · 动作</span>
+        </div>
+        <div class="scene-card">
+            <div class="scene-icon">⛰️</div>
+            <h3>户外与休闲</h3>
+            <p>徒步、骑行、露营等轻户外运动的安全提示与装备建议。同样包含路线难度分级与基础准备清单，降低尝试门槛。</p>
+            <span class="scene-note">安全 · 装备</span>
+        </div>
+    </div>
+
+    <!-- 常见说明 / FAQ 摘要 -->
+    <div class="faq-notes" id="faq">
+        <h2>
+            常见说明
+            <small>快速理解用途</small>
+        </h2>
+
+        <div class="faq-item">
+            <span class="faq-q">这个页面和悟空体育是什么关系？</span>
+            <div class="faq-a">
+                该页面是 <a href="https://portal-wksport.com">悟空体育</a> 的导航介绍页，帮助访问者在进入前对服务范围有大致了解。平台本身提供运动相关功能与信息整合，这里的介绍只作为前置说明。
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <span class="faq-q">场景模块里的内容会更新吗？</span>
+            <div class="faq-a">
+                是的，三个场景模块（球类、健身、户外）会跟随运动季节与用户反馈做调整。当前展示的是基础框架，更细致的指南会通过站内链接补充。
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <span class="faq-q">我如何快速找到对应的功能？</span>
+            <div class="faq-a">
+                顶部导航可以跳转到介绍、场景和说明区域。如果你想直接抵达核心平台，可以前往 <a href="https://portal-wksport.com">悟空体育</a> 查看完整内容。每个场景卡片也暗示了主要关注方向。
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <span class="faq-q">是否有使用门槛？</span>
+            <div class="faq-a">
+                没有特殊门槛。页面所有内容都面向普通运动爱好者与初学者，没有复杂术语。建议根据自己感兴趣的场景先阅读对应板块，再决定是否需要更深入的资源。
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部 -->
+    <div class="footer-note">
+        本页为概述引导 · 具体功能请参阅 <a href="https://portal-wksport.com" style="color:#6a4f39;text-decoration:underline;text-underline-offset:2px;">悟空体育</a> · 内容供参考
+    </div>
+</div>
+</body>
+</html>
